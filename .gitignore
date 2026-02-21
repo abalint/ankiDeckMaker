@@ -1,0 +1,19 @@
+# Virtual environment
+.venv/
+
+# Work cache
+.work/
+
+# Output decks
+output/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# macOS
+.DS_Store
+
+# User config
+~/.ankiDeckMaker.json

@@ -1,0 +1,7 @@
+openai>=1.0
+tiktoken>=0.5
+requests>=2.31
+genanki>=0.13
+yt-dlp>=2024.0
+pathvalidate
+questionary>=1.10.0
