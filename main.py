@@ -322,6 +322,7 @@ def process_url():
             apkg_path,
             safe_title,
             WORK_DIR,
+            video_id=mp3_path.stem,
             progress_callback=_progress_callback,
         )
         _info(f"      Created: {apkg_path.name}")
@@ -594,7 +595,7 @@ def main():
     }
     while True:
         choice = _show_menu_with_desc(
-            "ankiDeckMaker",
+            "ankiDeckMaker v0.2",
             ["Process URL", "Settings", "Clear Cache", "Quit"],
             descriptions,
         )

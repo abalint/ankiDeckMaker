@@ -1,6 +1,7 @@
 """Anki deck generation — subs2srs-style .apkg with source language sentences and audio clips."""
 
 import hashlib
+import random
 import subprocess
 from pathlib import Path
 
@@ -40,7 +41,7 @@ def _stable_deck_id(title):
 
 
 def create_anki_deck(srt_path, audio_path, output_apkg, deck_title,
-                     work_dir, progress_callback=None):
+                     work_dir, video_id, progress_callback=None):
     """Build an .apkg deck from source language sentences and audio.
 
     Args:
@@ -66,6 +67,8 @@ def create_anki_deck(srt_path, audio_path, output_apkg, deck_title,
     clips_dir = Path(work_dir) / "anki_clips"
     clips_dir.mkdir(parents=True, exist_ok=True)
 
+    rand_suffix = random.randint(0, 9999)
+
     deck = genanki.Deck(_stable_deck_id(deck_title), deck_title)
     media_files = []
     total = len(subs)
@@ -81,7 +84,7 @@ def create_anki_deck(srt_path, audio_path, output_apkg, deck_title,
         if clip_end - clip_start < MIN_SLICE_DURATION:
             continue
 
-        clip_name = f"ankiDeckMaker_{i:04d}.mp3"
+        clip_name = f"ankiDeckMaker_{video_id}_{rand_suffix:04d}_{i:04d}.mp3"
         clip_path = clips_dir / clip_name
 
         if not clip_path.exists():
